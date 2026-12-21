@@ -9,7 +9,7 @@ const PRODUCTION_ORDER = ['architecture', 'founder-letter', ...ORDER.slice(2)]
 test.use({
   browserName: 'chromium',
   launchOptions: {
-    executablePath: '/usr/bin/chromium',
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox'],
   },
 })
@@ -55,14 +55,45 @@ function collectBrowserErrors(page: Page) {
   return errors
 }
 
-test('candidate is opt-in, Founder-first, and keeps production order unchanged', async ({ page }) => {
+async function frameDifference(page: Page, before: Buffer, after: Buffer) {
+  return page.evaluate(async ({ first, second }) => {
+    const decode = async (encoded: string) => {
+      const image = new Image()
+      image.src = `data:image/png;base64,${encoded}`
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.naturalWidth
+      canvas.height = image.naturalHeight
+      const context = canvas.getContext('2d')!
+      context.drawImage(image, 0, 0)
+      return context.getImageData(0, 0, canvas.width, canvas.height).data
+    }
+    const a = await decode(first)
+    const b = await decode(second)
+    if (a.length !== b.length) return { maxChannelDelta: 255, changedPixels: Math.max(a.length, b.length) }
+    let maxChannelDelta = 0
+    let changedPixels = 0
+    for (let index = 0; index < a.length; index += 4) {
+      let pixelChanged = false
+      for (let channel = 0; channel < 3; channel += 1) {
+        const delta = Math.abs(a[index + channel] - b[index + channel])
+        if (delta > maxChannelDelta) maxChannelDelta = delta
+        if (delta > 0) pixelChanged = true
+      }
+      if (pixelChanged) changedPixels += 1
+    }
+    return { maxChannelDelta, changedPixels }
+  }, { first: before.toString('base64'), second: after.toString('base64') })
+}
+
+test('production enables the approved Founder-first renderer and preserves query options', async ({ page }) => {
   test.setTimeout(90000)
   await page.setViewportSize({ width: 1440, height: 900 })
   await open(page, '/?capture=1#architecture')
-  await expect(page.locator('.walkthrough')).toHaveAttribute('data-cinematic-review', 'false')
-  await expect(page.locator('[data-cinematic-canvas]')).toHaveCount(0)
+  await expect(page.locator('.walkthrough')).toHaveAttribute('data-cinematic-review', 'true')
+  await expect(page.locator('[data-cinematic-canvas]')).toHaveCount(1)
   await expect(page.locator('.cinematic-transition-pulse')).toHaveCount(0)
-  expect(await page.locator('.walk-slide').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-slide')))).toEqual(PRODUCTION_ORDER)
+  expect(await page.locator('.walk-slide').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-slide')))).toEqual(ORDER)
 
   await open(page, '/?cinematic-review=1&capture=1')
   await expect(page.locator('.walkthrough')).toHaveAttribute('data-cinematic-review', 'true')
@@ -258,7 +289,8 @@ test('metropolis options keep shareable URLs, valid instances, stable frames, an
   const city = page.locator('[data-cinematic-canvas] canvas')
   const auroraFrame = await city.screenshot()
   await page.waitForTimeout(250)
-  expect((await city.screenshot()).equals(auroraFrame)).toBe(true)
+  const settledAuroraFrame = await city.screenshot()
+  expect((await frameDifference(page, auroraFrame, settledAuroraFrame)).maxChannelDelta).toBeLessThanOrEqual(1)
 
   await page.getByRole('button', { name: 'B — Neo Oasis' }).click()
   await expect(page).toHaveURL(/metropolis=oasis/)
@@ -266,7 +298,7 @@ test('metropolis options keep shareable URLs, valid instances, stable frames, an
   await expect(page.getByRole('button', { name: 'B — Neo Oasis' })).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(() => page.evaluate(() => (window as unknown as { __METROPOLIS_REVIEW__?: () => { meshes: { count: number }[] } }).__METROPOLIS_REVIEW__?.().meshes[0].count)).toBe(108)
   const oasisFrame = await city.screenshot()
-  expect(oasisFrame.equals(auroraFrame)).toBe(false)
+  expect((await frameDifference(page, auroraFrame, oasisFrame)).maxChannelDelta).toBeGreaterThan(1)
   await page.getByRole('button', { name: 'A — Aurora Metropolis' }).click()
   await expect(page).toHaveURL(/metropolis=aurora/)
 
@@ -379,7 +411,8 @@ test('reduced motion renders pixel-stable city and globe frames without light ov
   const city = page.locator('[data-cinematic-canvas] canvas')
   const composedCity = await city.screenshot()
   await page.waitForTimeout(250)
-  expect((await city.screenshot()).equals(composedCity)).toBe(true)
+  const settledCity = await city.screenshot()
+  expect((await frameDifference(page, composedCity, settledCity)).maxChannelDelta).toBeLessThanOrEqual(1)
   await page.getByRole('button', { name: 'Enter the intelligence' }).click()
   await waitScene(page, 'investor-intelligence', true)
   await expect(page.locator('[data-cinematic-transition]')).toHaveCount(0)

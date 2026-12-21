@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.use({
   browserName: 'chromium',
   launchOptions: {
-    executablePath: '/usr/bin/chromium',
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox'],
   },
 })
@@ -51,19 +51,17 @@ test('MansionR wheel gestures leave freely in both directions without browser wa
     if (message.text().includes('Unable to preventDefault inside passive event listener')) warnings.push(message.text())
   })
   await openMansion(page)
+  await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.locator('.mansionr-stage canvas')).toBeVisible()
-  await page.locator('.mansionr-stage').evaluate((stage) => {
-    stage.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true }))
-  })
+  await page.mouse.move(760, 480)
+  await page.mouse.wheel(0, 860)
   await expect(page.locator('[data-slide="lets-talk"]')).toHaveAttribute('data-active', 'true')
   await page.waitForTimeout(1200)
   await page.evaluate(() => { window.location.hash = 'mansionr' })
   await expect(page.locator('[data-slide="mansionr"]')).toHaveAttribute('data-active', 'true')
   await expect(page.locator('.mansionr-stage canvas')).toBeVisible()
   await page.waitForTimeout(1200)
-  await page.locator('.mansionr-stage').evaluate((stage) => {
-    stage.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, bubbles: true, cancelable: true }))
-  })
+  await page.mouse.wheel(0, -860)
   await expect(page.locator('[data-slide="corridors"]')).toHaveAttribute('data-active', 'true')
   expect(warnings).toEqual([])
 })

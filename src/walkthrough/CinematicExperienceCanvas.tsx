@@ -7,6 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import LivingDistrict, { type MetropolisVariant } from './LivingDistrict'
+import { adaptRenderDpr, initialRenderDpr } from './render-quality'
 
 export type { MetropolisVariant } from './LivingDistrict'
 
@@ -1411,6 +1412,7 @@ function ExperienceScene({ activeSlide, motionPaused, metropolis }: { activeSlid
   const mobile = size.width < 768
   const active = activeSlide === 1
   const animate = !REDUCED && !CAPTURE && !motionPaused
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches
 
   useEffect(() => {
     const onPointer = (event: PointerEvent) => {
@@ -1437,15 +1439,19 @@ function ExperienceScene({ activeSlide, motionPaused, metropolis }: { activeSlid
       <CameraRig active={active} animate={animate} input={input} />
       <ReadySignal metropolis={metropolis} mobile={mobile} />
       {active && <EffectComposer multisampling={0}>
-        <Bloom intensity={mobile ? 0.48 : 0.54} luminanceThreshold={mobile ? 0.68 : 0.72} luminanceSmoothing={0.42} mipmapBlur />
+        <Bloom intensity={coarsePointer ? 0.36 : mobile ? 0.48 : 0.54} luminanceThreshold={mobile ? 0.68 : 0.72} luminanceSmoothing={0.42} mipmapBlur />
       </EffectComposer>}
     </>
   )
 }
 
 export default function ExperienceCanvas({ activeSlide, motionPaused, metropolis }: { activeSlide: number; motionPaused: boolean; metropolis: MetropolisVariant }) {
-  const [dpr, setDpr] = useState(() => window.innerWidth < 768 ? 1.25 : 1)
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+  const [dpr, setDpr] = useState(() => initialRenderDpr(window.devicePixelRatio || 1, coarsePointer))
+  const dprRef = useRef(dpr)
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
+
+  useEffect(() => { dprRef.current = dpr }, [dpr])
 
   useEffect(() => {
     const onVisibility = () => setPageVisible(!document.hidden)
@@ -1459,7 +1465,7 @@ export default function ExperienceCanvas({ activeSlide, motionPaused, metropolis
         dpr={dpr}
         frameloop={motionPaused || REDUCED || CAPTURE || !pageVisible ? 'demand' : 'always'}
         camera={{ position: [25, 21, 88], fov: 42, near: 0.1, far: 180 }}
-        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+        gl={{ antialias: window.devicePixelRatio <= 1.5, alpha: false, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping
           gl.toneMappingExposure = 1.02
@@ -1469,14 +1475,16 @@ export default function ExperienceCanvas({ activeSlide, motionPaused, metropolis
         {!REDUCED && !CAPTURE && !motionPaused && <PerformanceMonitor
           flipflops={3}
           onChange={({ factor, fps }) => {
-            const nextDpr = Math.round(Math.max(1, Math.min(1.25, 0.75 + factor * 0.5)) * 20) / 20
+            const nextDpr = adaptRenderDpr(dprRef.current, factor, coarsePointer)
+            dprRef.current = nextDpr
             RENDER_METRICS.dpr = nextDpr
             RENDER_METRICS.fps = Math.round(fps)
             setDpr(nextDpr)
           }}
           onFallback={() => {
-            RENDER_METRICS.dpr = 1
-            setDpr(1)
+            dprRef.current = 0.75
+            RENDER_METRICS.dpr = 0.75
+            setDpr(0.75)
           }}
         />}
         <WholeFrameMetrics />

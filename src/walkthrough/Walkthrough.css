@@ -833,9 +833,11 @@
 /* Candidate review: native vertical reading flow; production remains horizontal. */
 .walkthrough[data-cinematic-review='true'] {
   overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: none;
   overscroll-behavior-y: contain;
   touch-action: pan-y;
 }
@@ -894,6 +896,13 @@
   min-height: 100vh;
   min-height: 100dvh;
   overflow: visible;
+}
+.walkthrough[data-cinematic-review='true'] .walk-track,
+.walkthrough[data-cinematic-review='true'] .walk-slide,
+.walkthrough[data-cinematic-review='true'] .slide-layout,
+.walkthrough[data-cinematic-review='true'] .slide-scroll {
+  min-width: 0;
+  max-width: 100%;
 }
 .walkthrough[data-cinematic-review='true'] .command-layout,
 .walkthrough[data-cinematic-review='true'] .decision-slide,

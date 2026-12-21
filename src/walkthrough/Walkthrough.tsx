@@ -8,6 +8,8 @@ import {
 import PhaseOneDemo from './PhaseOneDemo'
 import SocialRail from './SocialRail'
 import { trackMandateClick } from '../lib/conversions'
+import { supportsCinematicReview } from '../lib/renderer-mode'
+import { activeSceneIndex } from './scene-layout'
 import { LanguageContext, translate, type Language } from '../lib/language'
 import type { MetropolisVariant } from './LivingDistrict'
 import './Walkthrough.css'
@@ -16,7 +18,7 @@ const ExperienceCanvas = lazy(() => import('./ExperienceCanvas'))
 const CinematicExperienceCanvas = lazy(() => import('./CinematicExperienceCanvas'))
 const MansionRScene = lazy(() => import('./MansionRScene'))
 const CINEMATIC_DEMO = new URLSearchParams(window.location.search).get('walkthrough-demo') === '1'
-const CINEMATIC_REVIEW = new URLSearchParams(window.location.search).get('cinematic-review') === '1'
+const CINEMATIC_REVIEW = supportsCinematicReview(import.meta.env.PROD, window.location.search)
 const COMPOSED_CAPTURE = new URLSearchParams(window.location.search).has('capture')
 
 const PRODUCTION_SLIDES = [
@@ -75,6 +77,10 @@ export default function Walkthrough() {
   const [active, setActive] = useState(() => indexForHash(window.location.hash))
   const [step, setStep] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
+  const activeRef = useRef(active)
+  const menuOpenRef = useRef(menuOpen)
+  useEffect(() => { activeRef.current = active }, [active])
+  useEffect(() => { menuOpenRef.current = menuOpen }, [menuOpen])
   const [webgl] = useState(supportsWebGL)
   const [language, setLanguage] = useState<Language>(() => CINEMATIC_REVIEW && new URLSearchParams(window.location.search).get('lang') === 'fa' ? 'fa' : 'en')
   const [metropolis, setMetropolis] = useState<MetropolisVariant>(() => new URLSearchParams(window.location.search).get('metropolis') === 'aurora' ? 'aurora' : 'oasis')
@@ -226,52 +232,68 @@ export default function Walkthrough() {
   useEffect(() => {
     const root = rootRef.current
     if (!CINEMATIC_REVIEW || !root) return
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('.walk-slide'))
+    let offsets = sections.map(section => section.offsetTop)
+    let previousWidth = root.clientWidth
+    let previousHeight = root.clientHeight
+    const measure = () => { offsets = sections.map(section => section.offsetTop) }
 
     const updateActiveScene = () => {
       scrollFrame.current = 0
       const requested = programmaticTarget.current
       if (requested !== null) {
-        const target = document.getElementById(`scene-${SLIDES[requested].id}`)
-        if (target && Math.abs(root.scrollTop - target.offsetTop) > 2) return
+        if (Math.abs(root.scrollTop - (offsets[requested] ?? 0)) > 2) return
         programmaticTarget.current = null
       }
-      const probe = root.scrollTop + root.clientHeight * 0.5
-      const sections = Array.from(root.querySelectorAll<HTMLElement>('.walk-slide'))
-      let next = 0
-      sections.forEach((section, index) => {
-        if (section.offsetTop <= probe) next = index
-      })
-      if (next !== active && !menuOpen) {
+      const next = activeSceneIndex(offsets, root.scrollTop, root.clientHeight)
+      if (next !== activeRef.current && !menuOpenRef.current) {
         historyAction.current = 'replace'
         setActive(next)
         setStep(0)
       }
     }
     const scheduleUpdate = () => {
-      if (scrollFrame.current) return
-      scrollFrame.current = requestAnimationFrame(updateActiveScene)
+      if (!scrollFrame.current) scrollFrame.current = requestAnimationFrame(updateActiveScene)
     }
     const cancelProgrammaticScroll = () => { programmaticTarget.current = null }
+    const resizeObserver = new ResizeObserver(() => {
+      measure()
+      const resized = root.clientWidth !== previousWidth || root.clientHeight !== previousHeight
+      previousWidth = root.clientWidth
+      previousHeight = root.clientHeight
+      if (resized) {
+        const target = activeRef.current
+        programmaticTarget.current = target
+        if (offsets[target] !== undefined) root.scrollTo({ top: offsets[target], behavior: 'auto' })
+      }
+      scheduleUpdate()
+    })
+    sections.forEach(section => resizeObserver.observe(section))
+    resizeObserver.observe(root)
+    window.addEventListener('orientationchange', measure)
+    void document.fonts.ready.then(measure)
 
     if (!initialScrollReady.current) {
       initialScrollReady.current = true
       const initial = indexForHash(window.location.hash)
-      const target = document.getElementById(`scene-${SLIDES[initial].id}`)
       programmaticTarget.current = initial
-      if (target) root.scrollTo({ top: target.offsetTop, behavior: 'auto' })
+      if (offsets[initial] !== undefined) root.scrollTo({ top: offsets[initial], behavior: 'auto' })
     }
     root.addEventListener('scroll', scheduleUpdate, { passive: true })
     root.addEventListener('wheel', cancelProgrammaticScroll, { passive: true })
     root.addEventListener('touchstart', cancelProgrammaticScroll, { passive: true })
+    measure()
     updateActiveScene()
     return () => {
+      resizeObserver.disconnect()
+      window.removeEventListener('orientationchange', measure)
       root.removeEventListener('scroll', scheduleUpdate)
       root.removeEventListener('wheel', cancelProgrammaticScroll)
       root.removeEventListener('touchstart', cancelProgrammaticScroll)
       cancelAnimationFrame(scrollFrame.current)
       scrollFrame.current = 0
     }
-  }, [active, menuOpen])
+  }, [])
 
   useEffect(() => {
     const root = rootRef.current

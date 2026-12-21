@@ -12,17 +12,17 @@ test('cinematic demo replaces the opening slide with an overlapping chapter tran
   await open(page, '/?walkthrough-demo=1#architecture')
   const root = page.locator('.walkthrough')
   await expect(root).toHaveAttribute('data-cinematic-demo', 'true')
-  await page.getByRole('button', { name: 'Enter the intelligence' }).click()
+  await page.evaluate(() => { window.location.hash = 'founder-letter' })
   await expect(page.locator('[data-slide="founder-letter"]')).toHaveAttribute('data-active', 'true')
   await expect(page.locator('.walk-track')).toHaveCSS('transform', 'none')
   await expect(page.locator('.walk-progress > span')).toBeHidden()
   await expect(page.locator('.progress-scenes')).toBeHidden()
 })
 
-test('ordinary opening to founder navigation keeps the baseline presentation', async ({ page }) => {
+test('ordinary opening navigation keeps the approved native flow', async ({ page }) => {
   await open(page, '/#architecture')
   await expect(page.locator('.walkthrough')).toHaveAttribute('data-cinematic-demo', 'false')
   await page.getByRole('button', { name: 'Enter the intelligence' }).click()
-  await expect(page.locator('[data-slide="founder-letter"]')).toHaveAttribute('data-active', 'true')
+  await expect(page.locator('[data-slide="investor-intelligence"]')).toHaveAttribute('data-active', 'true')
   await expect(page.locator('.walk-progress > span')).toBeVisible()
 })

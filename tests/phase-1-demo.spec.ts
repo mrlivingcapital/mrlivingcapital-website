@@ -20,6 +20,7 @@ test('demo mode presents live details and all nine scene destinations', async ({
   await expect(panel).toBeVisible()
   await expect(panel.getByText('Adaptive rendering', { exact: true })).toBeVisible()
   await expect(panel.getByText('Self-hosted typography', { exact: true })).toBeVisible()
+  await page.waitForFunction(() => window.__SCENE_READY__ === true)
   await expect(panel.locator('[data-demo-metric="dpr"]')).not.toHaveText('—')
   await expect(panel.locator('nav a')).toHaveCount(10)
 })
