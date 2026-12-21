@@ -98,7 +98,7 @@ export default function DistressDealsSection() {
               )}
               {state === 'error' && (
                 <p style={{ color: '#E0A458', fontSize: 12, textAlign: 'center', marginBottom: 12 }}>
-                  Something went wrong, try again or WhatsApp +971 58 589 9112 directly.
+                  Something went wrong. Try again or contact @mrlivingcapital on WhatsApp Business.
                 </p>
               )}
 

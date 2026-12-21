@@ -274,10 +274,10 @@ export default function BlogSection() {
               {/* Trust Badge */}
               <div style={{ marginBottom: 20, textAlign: 'center' }}>
                 <p style={{ color: 'rgba(246, 241, 231, 0.7)', fontSize: 10, fontFamily: 'Space Grotesk, sans-serif', lineHeight: 1.5 }}>
-                  All inquiries handled personally by Masoud &middot; Dubai, UAE
+                  Private inquiries handled by MR Living Capital &middot; Dubai, UAE
                 </p>
                 <p style={{ color: 'rgba(87, 169, 159, 0.6)', fontSize: 10, fontFamily: 'Space Grotesk, sans-serif', marginTop: 2 }}>
-                  Two decades of Dubai market execution &amp; private portfolio stewardship
+                  Independent market research &amp; real estate investment intelligence
                 </p>
               </div>
 

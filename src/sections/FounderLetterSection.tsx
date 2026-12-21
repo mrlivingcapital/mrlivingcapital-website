@@ -41,7 +41,7 @@ export default function FounderLetterSection() {
                   <div style={{ borderRadius: 14, overflow: 'hidden', position: 'relative' }}>
                     <img
                       src="/images/masoud-founder-chess-2026.jpg"
-                      alt="Masoud Rahemi, Founder of MR Living Capital"
+                      alt="Masoud, Founder of MR Living Capital"
                       style={{
                         width: '100%',
                         aspectRatio: '4/5',
@@ -89,7 +89,7 @@ export default function FounderLetterSection() {
                       marginBottom: 6,
                     }}
                   >
-                    MASOUD RAHEMI
+                    MASOUD
                   </div>
                   <div
                     className="font-nav"
@@ -139,12 +139,12 @@ export default function FounderLetterSection() {
                 style={{ color: 'rgba(247, 242, 232, 0.85)', fontSize: 15.5, lineHeight: 1.85, marginBottom: 18 }}
               >
                 Living capital is capital that outlives the transaction. A broker sells
-                you a unit and closes the file. I built MR Living Capital on the opposite
+                you a unit and closes the file. MR Living Capital was built on the opposite
                 idea: the asset is the start of the relationship, not the end of a sale.
                 The name carries two obligations. Living: every allocation is
                 stress-tested against verified DLD data before a single dirham moves,
                 because advice that cannot survive scrutiny is not advice. Capital: your
-                money has a job, and my job is to protect it first and grow it second.
+                money has a job, and our role is to protect it first and grow it second.
               </p>
             </ScrollReveal>
 
@@ -153,12 +153,11 @@ export default function FounderLetterSection() {
                 className="font-body"
                 style={{ color: 'rgba(247, 242, 232, 0.78)', fontSize: 15.5, lineHeight: 1.85, marginBottom: 18 }}
               >
-                I am Masoud Rahemi, Founder of MR Living Capital. Thirty-five years in
-                Dubai. Own money in the market across three countries. A career spent
-                learning how decisions actually get made under uncertainty. Not finance.
-                Judgment. That is why I built XAI, our in-house investment engine: so no
-                client of mine ever bets life savings on a brochure. The same process I
-                run on my own capital, run on yours.
+                I am Masoud, Founder of MR Living Capital. The practice is built around
+                independent research, explicit assumptions and evidence that can be checked.
+                MR XAI is our in-house intelligence system in development. Its purpose is
+                to connect market, infrastructure, capital and property evidence so a
+                brochure never becomes a substitute for analysis.
               </p>
             </ScrollReveal>
 
@@ -167,13 +166,11 @@ export default function FounderLetterSection() {
                 className="font-body"
                 style={{ color: 'rgba(247, 242, 232, 0.72)', fontSize: 15.5, lineHeight: 1.85, marginBottom: 34 }}
               >
-                The brand line is a biography, not a slogan. When I was forty days old, a
-                surgeon told my father I would not survive without an operation, and my
-                father said yes. One courageous, informed decision made under the worst
-                possible uncertainty, and every decade since has validated it. That is
-                what Living Proof. Lasting Legacy. means. Evidence over hope. The
-                discipline to let the numbers speak. We bring that same discipline to
-                every allocation we architect.
+                Living Proof. Lasting Legacy. is a standard for the work, not a personal
+                biography. Test the evidence. Make the assumptions explicit. Preserve the
+                relationship after the transaction. Let the numbers speak without hiding
+                risk or uncertainty. That is the discipline behind every allocation we
+                architect.
               </p>
             </ScrollReveal>
 

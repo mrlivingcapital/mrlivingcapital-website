@@ -137,7 +137,7 @@ export default function LeadMagnetSection() {
                     <p className="font-body" style={{ color: 'rgba(246, 241, 231, 0.8)', fontSize: 13, marginBottom: 20 }}>
                       {reportType === 'q1'
                         ? 'Verified DLD data. Corridor analysis. Not public research, partner-only intelligence.'
-                        : 'Negotiating below market value. Price per sqft analysis. The same framework forged over two decades.'}
+                        : 'Negotiating below market value. Price per sqft analysis. A framework grounded in comparable evidence and explicit assumptions.'}
                     </p>
 
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

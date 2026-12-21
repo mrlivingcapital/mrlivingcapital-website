@@ -66,7 +66,7 @@ export default function InquirySection() {
               THE <span style={{ color: '#57A99F' }}>PARTNERSHIP</span> CONVERSATION
             </h2>
             <p className="font-body" style={{ color: 'rgba(246, 241, 231, 0.85)', fontSize: 16, maxWidth: 520, margin: '0 auto' }}>
-              Enter your capital allocation objectives for a tailored briefing. All inquiries handled with complete discretion. I review every submission personally.
+              Enter your capital allocation objectives for a tailored briefing. Each inquiry is reviewed with discretion before the first discussion.
             </p>
           </div>
         </ScrollReveal>
@@ -239,8 +239,8 @@ export default function InquirySection() {
             }}
           >
             {[
-              { label: 'Email', value: 'Masoud@mrlivingcapital.com', href: 'mailto:Masoud@mrlivingcapital.com' },
-              { label: 'WhatsApp', value: 'Chat on WhatsApp', href: 'https://wa.me/971585899112' },
+              { label: 'Contact', value: 'Private inquiry form', href: '#inquiry' },
+              { label: 'WhatsApp', value: 'Chat on WhatsApp', href: 'https://wa.me/mrlivingcapital' },
               { label: 'Location', value: 'Dubai, UAE', href: undefined },
             ].map((item, i) => (
               <div key={i}>

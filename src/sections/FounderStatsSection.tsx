@@ -2,10 +2,10 @@ import ScrollReveal from '../components/ScrollReveal'
 import StatCounter from '../components/StatCounter'
 
 const founderStats = [
-  { value: 35, suffix: '', label: 'YEARS IN DUBAI' },
-  { value: 3, suffix: '', label: 'COUNTRIES · OWN-MONEY INVESTOR' },
-  { value: 3, suffix: '', label: 'CONTINENTS · MARKET CYCLES NAVIGATED' },
-  { value: 100, suffix: '%', label: 'STEWARD OF CAPITAL' },
+  { value: 3, suffix: '', label: 'UAE ALLOCATION CORRIDORS' },
+  { value: 2, suffix: '', label: 'LANGUAGES · ENGLISH / FARSI' },
+  { value: 5, suffix: '', label: 'INTELLIGENCE LAYERS' },
+  { value: 1, suffix: '', label: 'INDEPENDENT ADVISORY' },
 ]
 
 export default function FounderStatsSection() {

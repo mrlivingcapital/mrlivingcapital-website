@@ -1,4 +1,4 @@
-Contact: mailto:Masoud@mrlivingcapital.com
+Contact: https://mrlivingcapital.com/#inquiry
 Expires: 2027-11-19T00:00:00+04:00
 Preferred-Languages: en, fa
 Canonical: https://mrlivingcapital.com/.well-known/security.txt

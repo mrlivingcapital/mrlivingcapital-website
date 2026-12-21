@@ -1,9 +1,10 @@
+import { useI18n } from '../lib/language'
 import './SocialRail.css'
 
 const socials = [
   {
     network: 'whatsapp',
-    href: 'https://wa.me/971585899112',
+    href: 'https://wa.me/mrlivingcapital',
     label: 'WhatsApp · @mrlivingcapital',
     icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 113.4 2.9L3 21" /><path d="M9 12a1 1 0 001 0h0M15 12a1 1 0 001 0h0M10 15c.5 1 2.5 1.5 3.5 0" /></svg>,
   },
@@ -28,10 +29,11 @@ const socials = [
 ]
 
 export default function SocialRail() {
+  const { t } = useI18n()
   return (
-    <nav className="mrlc-social-rail walkthrough-social-rail" aria-label="MR Living Capital social channels">
+    <nav className="mrlc-social-rail walkthrough-social-rail" aria-label={t('MR Living Capital social channels', 'کانال‌های اجتماعی MR Living Capital')}>
       {socials.map((social) => (
-        <a key={social.network} data-network={social.network} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Contact MR Living Capital on ${social.label}`} title={social.label}>
+        <a key={social.network} data-network={social.network} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={t(`Contact MR Living Capital on ${social.label}`, `ارتباط با MR Living Capital در ${social.label}`)} title={social.label}>
           {social.icon}
         </a>
       ))}

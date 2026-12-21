@@ -151,7 +151,7 @@ function GemHunt() {
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, animation: 'lab-rise 0.8s cubic-bezier(0.22,1,0.36,1) both' }}>
           <div className="font-display" style={{ color: GOLD, fontSize: 'clamp(22px, 3.4vw, 34px)' }}>All gems found.</div>
           <div className="font-body" style={{ color: 'rgba(246,241,231,0.7)', fontSize: 14 }}>On the live site, this unlocks a priority WhatsApp line and an exclusive brief.</div>
-          <a href="https://wa.me/971585899112" target="_blank" rel="noopener noreferrer" className="font-caption" style={{ color: '#0A211E', background: GOLD, padding: '12px 22px', borderRadius: 5, textDecoration: 'none', fontSize: 11, letterSpacing: '0.14em', fontWeight: 600 }}>CLAIM THE REWARD →</a>
+          <a href="https://wa.me/mrlivingcapital" target="_blank" rel="noopener noreferrer" className="font-caption" style={{ color: '#0A211E', background: GOLD, padding: '12px 22px', borderRadius: 5, textDecoration: 'none', fontSize: 11, letterSpacing: '0.14em', fontWeight: 600 }}>CLAIM THE REWARD →</a>
         </div>
       ) : (
         <div className="font-body" style={{ position: 'absolute', bottom: 16, left: 0, right: 0, textAlign: 'center', color: 'rgba(246,241,231,0.45)', fontSize: 12 }}>

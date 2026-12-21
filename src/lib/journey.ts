@@ -1,3 +1,5 @@
+import type { Language } from './language'
+
 export const CORRIDOR_NAMES = ['Dubai', 'Abu Dhabi', 'Ras Al Khaimah'] as const
 export type CorridorName = typeof CORRIDOR_NAMES[number]
 export type ScenarioName = 'stress' | 'base' | 'upside'
@@ -69,8 +71,20 @@ export function onJourneyChange(callback: (context: JourneyContext) => void) {
   return () => window.removeEventListener(EVENT_NAME, listener)
 }
 
-export function labSummary(context: LabContext) {
+export function labSummary(context: LabContext, language: Language = 'en') {
   const { inputs, scenario } = context
-  const scenarioLabel = scenario === 'base' ? 'Base case' : scenario === 'stress' ? 'Stress' : 'Upside'
+  const scenarioLabel = language === 'fa'
+    ? scenario === 'base' ? 'سناریوی پایه' : scenario === 'stress' ? 'سناریوی شرایط سخت' : 'سناریوی بهتر'
+    : scenario === 'base' ? 'Base case' : scenario === 'stress' ? 'Stress' : 'Upside'
+  const categoryLabels: Record<string, string> = {
+    'Residential apartment': 'آپارتمان مسکونی',
+    'Villa / townhouse': 'ویلا / تاون‌هاوس',
+    'Commercial asset': 'دارایی تجاری',
+    'Hospitality asset': 'دارایی هتلداری',
+  }
+  if (language === 'fa') {
+    const category = categoryLabels[inputs.category] || inputs.category
+    return `${scenarioLabel} · ${category} · خرید ${inputs.price.toLocaleString('en-AE')} درهم · اجاره سالانه ${inputs.rent.toLocaleString('en-AE')} درهم · ${inputs.years} سال · رشد سالانه ارزش ملک ${inputs.appreciation} درصد · پیش‌پرداخت ${inputs.deposit} درصد · نرخ وام ${inputs.rate} درصد`
+  }
   return `${scenarioLabel} · ${inputs.category} · AED ${inputs.price.toLocaleString('en-AE')} purchase · AED ${inputs.rent.toLocaleString('en-AE')} annual rent · ${inputs.years} years · ${inputs.appreciation}% appreciation · ${inputs.deposit}% equity · ${inputs.rate}% financing`
 }

@@ -8,7 +8,7 @@ export default function DecisionLabSection() {
       <div className="decision-lab-actions">
         <span>Educational scenario model · no data is transmitted or stored.</span>
         <a
-          href="https://wa.me/971585899112?text=I%20ran%20an%20illustrative%20scenario%20and%20want%20to%20discuss%20the%20assumptions"
+          href="https://wa.me/mrlivingcapital?text=I%20ran%20an%20illustrative%20scenario%20and%20want%20to%20discuss%20the%20assumptions"
           target="_blank"
           rel="noopener noreferrer"
         >

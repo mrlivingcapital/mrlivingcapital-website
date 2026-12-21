@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 
 const tickerItems = [
   { label: 'AED/USD', value: '3.67', change: '0.00%' },
-  { label: 'DLD H1 2026', value: 'AED 419.9B', change: 'Second-best ever' },
-  { label: 'Ready Sales Flip', value: 'AED 146.7B', change: 'H1 largest share' },
-  { label: 'Transactions H1', value: '112,850', change: 'DLD 2026' },
+  { label: 'DLD Sales · Nov 2026', value: 'AED 31.6B', change: 'Sales only' },
+  { label: 'Registered Sales · Nov', value: '10,423', change: 'All property types' },
+  { label: 'Average Sale · Nov', value: 'AED 3.03M', change: '+3.7% MoM' },
   { label: 'Total Investors', value: '48,448', change: '+8% YoY' },
   { label: 'Avg Price/Sqft', value: 'AED 1,841', change: '+8.5% YoY' },
   { label: 'Mortgage Rates', value: '4-6%', change: '2026 range' },

@@ -118,7 +118,7 @@ export default function ExplorerSection() {
         {isMobile && (
           <ScrollReveal delay={0.6}>
             <a
-              href="https://wa.me/971585899112"
+              href="https://wa.me/mrlivingcapital"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

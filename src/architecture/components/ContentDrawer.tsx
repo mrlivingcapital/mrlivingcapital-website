@@ -129,7 +129,7 @@ function IntelligenceContent({ activeLayers, onLayers }: { activeLayers: DataLay
 function FounderContent() {
   return (
     <div className="founder-layout">
-      <div className="founder-image"><img src="/images/masoud-rahemi.jpg" alt="Masoud Rahemi, Founder of MR Living Capital" /><span>MASOUD RAHEMI · FOUNDER</span></div>
+      <div className="founder-image"><img src="/images/masoud-founder-chess-2026.jpg" alt="Masoud, Founder of MR Living Capital" /><span>MASOUD · FOUNDER</span></div>
       <div className="drawer-heading">
         <span className="technical-label">LAYER 03 · THE FOUNDER</span>
         <h2>Systems thinking.<br /><em>Creative judgment.</em></h2>
@@ -176,12 +176,12 @@ function NextContent() {
         <p>For property investors, family offices, strategic partners and technology collaborators who want to discuss advisory work or the longer-term intelligence platform.</p>
       </div>
       <div className="contact-pathways">
-        <a href="mailto:Masoud@mrlivingcapital.com?subject=Property%20investment%20conversation"><Mail size={20} /><span><strong>Property investment</strong><small>Discuss your brief with Masoud</small></span><ArrowUpRight size={18} /></a>
-        <a href="https://wa.me/971585899112" target="_blank" rel="noreferrer"><MessageCircle size={20} /><span><strong>Direct conversation</strong><small>Continue through WhatsApp</small></span><ArrowUpRight size={18} /></a>
-        <a href="mailto:Masoud@mrlivingcapital.com?subject=Strategic%20or%20PropTech%20collaboration"><Mail size={20} /><span><strong>Strategic & PropTech</strong><small>Partnership and technology conversations</small></span><ArrowUpRight size={18} /></a>
+        <a href="#inquiry"><Mail size={20} /><span><strong>Property investment</strong><small>Discuss your brief with Masoud</small></span><ArrowUpRight size={18} /></a>
+        <a href="https://wa.me/mrlivingcapital" target="_blank" rel="noreferrer"><MessageCircle size={20} /><span><strong>Direct conversation</strong><small>Continue through WhatsApp Business</small></span><ArrowUpRight size={18} /></a>
+        <a href="#inquiry"><Mail size={20} /><span><strong>Strategic & PropTech</strong><small>Partnership and technology conversations</small></span><ArrowUpRight size={18} /></a>
         <a href="https://www.linkedin.com/in/mrlivingcapital/" target="_blank" rel="noreferrer"><span className="contact-monogram">in</span><span><strong>LinkedIn</strong><small>Connect with MR Living Capital</small></span><ArrowUpRight size={18} /></a>
       </div>
-      <p className="privacy-note">These links open your email, WhatsApp or LinkedIn. This release does not silently collect or store your information through a fabricated enquiry form.</p>
+      <p className="privacy-note">Use the private inquiry form for a confidential brief. WhatsApp Business and LinkedIn open in a new tab.</p>
     </div>
   )
 }

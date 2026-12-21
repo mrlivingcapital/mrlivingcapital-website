@@ -4,7 +4,7 @@
 
 ## Positioning
 
-MR Living Capital is an independent real estate investment advisory built on 35 years in Dubai, own-money investing across three countries and three continents, and first-hand strategy design and implementation.
+MR Living Capital is an independent real estate investment advisory focused on sourced market evidence, corridor-level research, explicit assumptions and clear English and Farsi guidance.
 
 The advisory does not sell properties. It designs capital strategies that may use real estate as the vehicle. Each engagement begins with the client’s objectives, liquidity needs, risk tolerance and time horizon.
 
@@ -25,13 +25,25 @@ The advisory does not sell properties. It designs capital strategies that may us
 
 Research pages provide textual content, canonical links, structured metadata and downloadable reports where available. The sitemap is https://mrlivingcapital.com/sitemap.xml.
 
+## Market ledger
+
+Latest complete month available on 16 December 2026:
+
+- Dubai DLD Sales-group value, 1–30 November 2026: AED 31.603 billion across 10,423 registered sales.
+- Average sale value: AED 3.03 million, up 3.7% from October 2026.
+- Ready category: AED 19.309 billion, 61.1% of sales value. Off-Plan category: AED 12.295 billion, 38.9%.
+- Scope: all property types, including homes, land, buildings and commercial assets. Mortgages and gifts are excluded. Average sale value is mix-sensitive and is not a home-price index. Registration dates can differ from agreement dates and DLD may revise records.
+- DLD record methodology: https://www.dubaihaus.com/en/blog/dubai-property-market
+- Month-on-month comparison: https://www.arabianbusiness.com/abnews/dubai-real-estate-november-2026
+
 ## Contact
 
 - Website: https://mrlivingcapital.com
-- Email: Masoud@mrlivingcapital.com
-- WhatsApp: +971 58 589 9112
+- Private inquiry: https://mrlivingcapital.com/#inquiry
+- WhatsApp Business: https://wa.me/mrlivingcapital (@mrlivingcapital)
 - LinkedIn: https://www.linkedin.com/in/mrlivingcapital/
 - Instagram: https://www.instagram.com/mrlivingcapital/
+- Telegram: https://t.me/mrlivingcapital
 - Location: Dubai, United Arab Emirates
 
 ## Content policy
@@ -40,4 +52,4 @@ Research is general market intelligence, not personalised financial, legal, tax 
 
 Crawler preferences are published at https://mrlivingcapital.com/robots.txt. User-invoked access remains available under those rules; selected training crawlers are restricted.
 
-Last updated: 2026-11-19
+Last updated: 2026-12-16

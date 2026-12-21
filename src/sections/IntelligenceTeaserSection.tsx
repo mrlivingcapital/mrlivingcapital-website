@@ -20,7 +20,7 @@ export default function IntelligenceTeaserSection() {
             <span style={{ color: '#57A99F' }}>this market.</span>
           </h2>
           <p className="font-body" style={{ color: 'rgba(246, 241, 231, 0.65)', fontSize: 15, lineHeight: 1.75, maxWidth: 500, margin: '0 0 28px' }}>
-            Behind every brief we publish sits XAI, our intelligent engine in development. It connects property, transactions, infrastructure, capital and risk into one living model of the market, built from first-party data and two decades of on-the-ground execution in Dubai.
+            Behind every brief we publish sits XAI, our intelligent engine in development. It connects property, transactions, infrastructure, capital and risk into one living model of the market, built from first-party data and corridor-level research.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
             <span className="font-caption" style={{ color: '#B08D4A', fontSize: 10, letterSpacing: '0.18em', padding: '8px 14px', border: '1px solid rgba(176, 141, 74, 0.5)', borderRadius: 4, background: 'rgba(176, 141, 74, 0.08)' }}>

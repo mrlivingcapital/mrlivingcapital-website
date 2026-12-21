@@ -7,7 +7,7 @@
     instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>',
   }
   const socials = [
-    ['whatsapp', 'https://wa.me/971585899112'],
+    ['whatsapp', 'https://wa.me/mrlivingcapital'],
     ['linkedin', 'https://www.linkedin.com/in/mrlivingcapital/'],
     ['telegram', 'https://t.me/mrlivingcapital'],
     ['instagram', 'https://instagram.com/mrlivingcapital'],

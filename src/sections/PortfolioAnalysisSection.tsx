@@ -56,13 +56,13 @@ export default function PortfolioAnalysisSection() {
               LIVE ALLOCATIONS
             </span>
             <h2 className="font-heading" style={{ fontSize: 'clamp(28px, 4vw, 48px)', color: '#5A6662', marginBottom: 12 }}>
-              HOW I <span style={{ color: '#0F6B62' }}>ALLOCATE</span> CAPITAL
+              HOW WE <span style={{ color: '#0F6B62' }}>REVIEW</span> ALLOCATION
             </h2>
             <p
               className="font-body"
               style={{ color: 'rgba(90, 102, 98, 0.8)', fontSize: 15, maxWidth: 620, margin: '0 auto' }}
             >
-              Not what I&apos;m selling you. This is how I manage my own family portfolio through market cycles, the same discipline built over two decades of Dubai market execution.
+              Not a sales inventory. This is a structured review of how a property may fit your objectives, cash flow, downside tolerance and exit requirements across different market scenarios.
             </p>
           </div>
         </ScrollReveal>

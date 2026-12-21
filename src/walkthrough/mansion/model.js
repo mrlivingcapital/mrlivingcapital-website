@@ -20,7 +20,7 @@ export async function buildMansionModel({ loadCar }) {
   secondary.name = 'Estate · MRLC teal secondary'
   const glassMaterial = new THREE.MeshPhysicalMaterial({ color: TEAL, transparent: true, opacity: 0.2, roughness: 0.06, metalness: 0, depthWrite: false })
   glassMaterial.name = 'Estate · Framed architectural glazing'
-  const waterMaterial = new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0.32, depthWrite: false })
+  const waterMaterial = new THREE.MeshBasicMaterial({ color: '#72D9C9', transparent: true, opacity: 0.5, depthWrite: false })
   waterMaterial.name = 'Estate · Infinity pool water'
   const geometries = {
     box: new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
@@ -236,36 +236,37 @@ export async function buildMansionModel({ loadCar }) {
   addSurface('Rooftop · spa water', [8, 11.53, 0], [4.5, 0.04, 3.5], 5, waterMaterial)
   sofa('Rooftop · entertainment lounge', 0, 10.8, 5.5, 5)
 
-  // FOREGROUND TERRACE: infinity pool, open jacuzzi, sunken fire lounge, separate BBQ and three shaded benches.
-  add('Terrace · infinity pool basin', [0, -0.7, 17], [24, 1.4, 7], 2, 'box', true)
-  addSurface('Terrace · infinity water plane', [0, 0.02, 17], [23.6, 0.05, 6.6], 2, waterMaterial)
-  add('Terrace · infinity rear edge', [0, 0.1, 20.5], [24.5, 0.25, 0.25], 2, 'box', true)
-  add('Terrace · open jacuzzi', [15, 0.35, 17], [5.5, 0.7, 5.5], 2, 'cylinder', true)
-  add('Terrace · jacuzzi water', [15, 0.72, 17], [4.8, 0.05, 4.8], 2, 'cylinder')
-  add('Fire lounge · sunken floor', [-17, -0.65, 17], [7, 0.25, 7], 2, 'box', true)
-  for (const [x, z, w, d] of [[-17, 21, 7, 1], [-17, 13, 7, 1], [-20, 17, 1, 5], [-14, 17, 1, 5]]) add('Fire lounge · sunken seating', [x, -0.2, z], [w, 0.65, d], 2)
-  add('Fire lounge · fireplace', [-17, -0.15, 17], [1.5, 0.65, 1.5], 2, 'cylinder', true)
-  counter('BBQ · separate counter', 19, 0, 13, 4, 1.4, 2)
-  add('BBQ · grill', [19, 1.1, 13], [2.2, 0.35, 1.1], 2)
+  // FOREGROUND TERRACE: a larger 28 × 8.5 m infinity pool, entirely outside the front façade.
+  add('Terrace · infinity pool basin', [0, -0.7, 18], [28, 1.4, 8.5], 2, 'box', true)
+  addSurface('Terrace · infinity water plane', [0, 0.02, 18], [27.6, 0.05, 8.1], 2, waterMaterial)
+  add('Terrace · infinity outer edge', [0, 0.1, 22.25], [28.5, 0.25, 0.25], 2, 'box', true)
+  add('Terrace · open jacuzzi', [19, 0.35, 17], [5.5, 0.7, 5.5], 2, 'cylinder', true)
+  add('Terrace · jacuzzi water', [19, 0.72, 17], [4.8, 0.05, 4.8], 2, 'cylinder')
+  add('Fire lounge · sunken floor', [-19, -0.65, 17], [6, 0.25, 7], 2, 'box', true)
+  for (const [x, z, w, d] of [[-19, 21, 6, 1], [-19, 13, 6, 1], [-22, 17, 1, 5], [-16, 17, 1, 5]]) add('Fire lounge · sunken seating', [x, -0.2, z], [w, 0.65, d], 2)
+  add('Fire lounge · fireplace', [-19, -0.15, 17], [1.5, 0.65, 1.5], 2, 'cylinder', true)
+  counter('BBQ · separate counter', 19, 0, 12.5, 4, 1.4, 2)
+  add('BBQ · grill', [19, 1.1, 12.5], [2.2, 0.35, 1.1], 2)
   for (let i = 0; i < 3; i++) {
-    const x = -7 + i * 7
-    add(`Sunbath bench ${i + 1}`, [x, 0.35, 13], [2.2, 0.35, 4.2], 2, 'box', true)
-    add(`Sunbath shade ${i + 1} · canopy`, [x, 3.2, 13], [3.2, 0.15, 4.8], 2)
-    for (const dx of [-1.4, 1.4]) for (const dz of [-2.2, 2.2]) add(`Sunbath shade ${i + 1} · post`, [x + dx, 1.6, 13 + dz], [0.12, 3.2, 0.12], 2)
+    const x = -8 + i * 8
+    add(`Sunbath bench ${i + 1}`, [x, 0.35, 12.35], [3.8, 0.35, 1.15], 2, 'box', true)
+    add(`Sunbath bench ${i + 1} · backrest`, [x - 1.45, 0.85, 12.35], [0.65, 0.85, 1.15], 2)
   }
 
-  // Garden around all four sides: instanced bushes and twelve tall palms.
-  const bushMaterial = new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0.58, wireframe: false })
+  // Sixteen low perimeter bushes and six palms keep the façade and pool sightlines open.
+  const bushMaterial = new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0.46, wireframe: false })
   bushMaterial.name = 'Estate · Perimeter bushes'
-  const bushPositions = []
-  for (let v = -21; v <= 21; v += 3) {
-    bushPositions.push([-22, v], [22, v], [v, -22], [v, 22])
-  }
+  const bushPositions = [
+    [-22, -18], [-22, -9], [-22, 0], [-22, 9],
+    [22, -18], [22, -9], [22, 0], [22, 9],
+    [-18, -22], [-9, -22], [0, -22], [9, -22], [18, -22],
+    [-22, 20], [22, 20], [22, 12],
+  ]
   const bushes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.8, 8, 5), bushMaterial, bushPositions.length)
-  bushPositions.forEach(([x, z], i) => { dummy.position.set(x, 0.8, z); dummy.scale.set(1.65, 1.15, 1.35); dummy.updateMatrix(); bushes.setMatrixAt(i, dummy.matrix) })
+  bushPositions.forEach(([x, z], i) => { dummy.position.set(x, 0.65, z); dummy.scale.set(1.25, 0.85, 1.1); dummy.updateMatrix(); bushes.setMatrixAt(i, dummy.matrix) })
   bushes.instanceMatrix.needsUpdate = true
   addObject('Garden · perimeter bushes', bushes, [0, 0, 0], 1)
-  const palmPositions = [[-21, -21], [0, -22], [21, -21], [-22, -10], [22, -10], [-22, 2], [22, 2], [-22, 13], [22, 13], [-20, 22], [0, 22], [20, 22]]
+  const palmPositions = [[-21, -21], [21, -21], [-22, -4], [22, -4], [-21, 22], [21, 22]]
   palmPositions.forEach(([x, z], i) => palm(`Garden · tall palm ${i + 1}`, x, z))
 
   const ordered = [...parts].sort((a, b) => a.home.y - b.home.y)

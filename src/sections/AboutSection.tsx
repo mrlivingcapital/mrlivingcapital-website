@@ -9,7 +9,7 @@ const reasons = [
       </svg>
     ),
     title: 'Institutional Discipline, Not Sales Pressure',
-    desc: 'Every allocation is stress-tested against verified DLD data and your risk profile before a single dirham is committed. The same process I forged over two decades of Dubai market execution.'
+    desc: 'Every allocation is stress-tested against sourced market data and your risk profile before a decision is made. Assumptions, limitations and downside scenarios remain visible throughout the review.'
   },
   {
     icon: (
@@ -19,7 +19,7 @@ const reasons = [
       </svg>
     ),
     title: 'Stewardship, Not Commission-Chasing.',
-    desc: 'Brokers push inventory that pays them best. We independently verify every corridor and developer, allocating only where DLD data confirms generational outperformance. Your capital is the priority, never the transaction.'
+    desc: 'We review corridors, developers and individual assets against your objectives rather than a sales inventory. Evidence, costs, risks and exit considerations are examined before an opportunity is discussed.'
   },
   {
     icon: (
@@ -29,7 +29,7 @@ const reasons = [
       </svg>
     ),
     title: 'First-Mover Advantage',
-    desc: 'We identify corridors before they hit the mainstream, the same market foresight I developed over two decades. Our partners enter at pre-launch pricing while others browse listed inventory.'
+    desc: 'We compare corridors using transaction evidence, delivery status and infrastructure context before discussing an opportunity. Timing is assessed through explicit triggers rather than market excitement.'
   },
   {
     icon: (
@@ -40,7 +40,7 @@ const reasons = [
       </svg>
     ),
     title: 'Multilingual. Multicultural.',
-    desc: 'Fluent in English and Persian. Operating across UAE, Europe, and the Gulf with deep cultural fluency that shapes every allocation decision and negotiation strategy.'
+    desc: 'Guidance is available in English and Farsi. UAE-focused research and clear bilingual explanations keep the decision criteria understandable at every stage.'
   },
 ]
 
@@ -92,7 +92,7 @@ export default function AboutSection() {
                 className="font-body"
                 style={{ color: 'rgba(90, 102, 98, 0.85)', fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}
               >
-                I spent two decades on the ground in Dubai, reading the market cycle by cycle and managing private capital across three continents. I survived what should have killed me. Then I built MR Living Capital to bring that same discipline to serious investors building real wealth in the UAE. Cold-blooded analysis. Zero sales agenda.
+                MR Living Capital brings independent research, clear assumptions and disciplined analysis to real estate investment decisions in the UAE. The objective is not to sell a narrative; it is to examine whether an opportunity fits your capital, risk tolerance and time horizon.
               </p>
             </ScrollReveal>
 
@@ -101,7 +101,7 @@ export default function AboutSection() {
                 className="font-body"
                 style={{ color: 'rgba(90, 102, 98, 0.8)', fontSize: 15, lineHeight: 1.7, marginBottom: 40 }}
               >
-                Every engagement begins with one question: what does your capital need to achieve? From there, we build a tailor-made investment roadmap, not a sales pitch. The same rigorous process I forged over two decades, now applied across the UAE&apos;s highest-growth corridors in Dubai, Abu Dhabi, and Ras Al Khaimah.
+                Every engagement begins with one question: what does your capital need to achieve? From there, we build a tailor-made investment roadmap, not a sales pitch. The review connects market evidence, acquisition costs, downside scenarios and exit considerations across Dubai, Abu Dhabi and Ras Al Khaimah.
               </p>
             </ScrollReveal>
 

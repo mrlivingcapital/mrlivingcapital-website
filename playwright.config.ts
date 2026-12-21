@@ -9,7 +9,11 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4199',
-    browserName: 'webkit',
+    browserName: 'chromium',
+    launchOptions: {
+      executablePath: '/usr/bin/chromium',
+      args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox'],
+    },
     viewport: { width: 402, height: 874 },
     deviceScaleFactor: 3,
     isMobile: true,

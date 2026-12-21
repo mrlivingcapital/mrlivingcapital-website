@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const expected = [
-  ['whatsapp', 'https://wa.me/971585899112'],
+  ['whatsapp', 'https://wa.me/mrlivingcapital'],
   ['linkedin', 'https://www.linkedin.com/in/mrlivingcapital/'],
   ['telegram', 'https://t.me/mrlivingcapital'],
   ['instagram', 'https://instagram.com/mrlivingcapital'],

@@ -1,5 +1,8 @@
 import { useRef, useEffect, useState } from 'react'
 import borderData from '../data/globe/borders.json'
+import CinematicGlobe from './CinematicGlobe'
+
+const CINEMATIC_REVIEW = new URLSearchParams(window.location.search).get('cinematic-review') === '1'
 
 /**
  * Revolving globe with real country outlines (Natural Earth data bundled
@@ -231,5 +234,5 @@ export default function Globe3D() {
       queueMicrotask(() => setCanvasOk(false))
     }
   }, [])
-  return canvasOk ? <RealGlobe /> : <FallbackGlobe />
+  return canvasOk ? (CINEMATIC_REVIEW ? <CinematicGlobe /> : <RealGlobe />) : <FallbackGlobe />
 }

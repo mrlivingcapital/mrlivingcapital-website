@@ -91,7 +91,7 @@ export default function HiddenGemsSection() {
                   {g.note}
                 </p>
                 <a
-                  href={`https://wa.me/971585899112?text=${encodeURIComponent(`I want the full brief on ${g.district}.`)}`}
+                  href={`https://wa.me/mrlivingcapital?text=${encodeURIComponent(`I want the full brief on ${g.district}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-caption"

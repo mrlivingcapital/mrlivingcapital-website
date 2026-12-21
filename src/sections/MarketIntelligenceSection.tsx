@@ -3,36 +3,41 @@ import StatCounter from '../components/StatCounter'
 
 const stats = [
   {
-    value: 419.9,
+    value: 31.6,
+    decimals: 1,
     prefix: 'AED ',
     suffix: 'B',
-    label: 'H1 2026 Total Transactions',
-    source: 'Dubai Land Department · H1 2026',
+    label: 'Property Sales Value · November 2026',
+    source: 'DubaiHaus analysis of DLD records · all property types',
   },
   {
-    value: 146.7,
+    value: 10423,
+    decimals: 0,
+    suffix: '',
+    label: 'Registered Sales · November 2026',
+    source: '1–30 November · mortgages and gifts excluded',
+  },
+  {
+    value: 3.03,
+    decimals: 2,
     prefix: 'AED ',
-    suffix: 'B',
-    label: 'Ready Sales H1 · Largest Share',
-    source: 'Dubai Land Department · H1 2026',
+    suffix: 'M',
+    label: 'Average Sale Value · All Property Types',
+    source: 'Arabian Business · +3.7% vs October 2026',
   },
   {
-    value: 112850,
-    suffix: '',
-    label: 'Total Transactions H1',
-    source: 'Dubai Land Department · H1 2026',
+    value: 38.9,
+    decimals: 1,
+    suffix: '%',
+    label: 'Off-Plan Share of Sales Value',
+    source: 'DubaiHaus · DLD Sales group · November 2026',
   },
   {
-    value: 26,
-    prefix: '+', suffix: '%',
-    label: 'Foreign Investment Growth',
-    source: 'Dubai Land Department · Q1 2026 YoY (latest published)',
-  },
-  {
-    value: 48448,
-    suffix: '',
-    label: 'Total Investors',
-    source: 'Dubai Land Department · H1 2026',
+    value: 61.1,
+    decimals: 1,
+    suffix: '%',
+    label: 'Ready Share of Sales Value',
+    source: 'DubaiHaus · DLD Sales group · November 2026',
   },
 ]
 
@@ -40,7 +45,7 @@ const offPlanEvolution = [
   { year: '2021', share: 42 },
   { year: '2024', share: 55 },
   { year: '2025', share: 65 },
-  { year: 'H1 2026', share: 49 },
+  { year: 'Nov 2026', share: 38.9 },
 ]
 
 
@@ -71,7 +76,7 @@ export default function MarketIntelligenceSection() {
               THE NUMBERS BEHIND <span style={{ color: '#57A99F' }}>THE UAE 2026</span>
             </h2>
             <p className="font-body" style={{ color: 'rgba(246, 241, 231, 0.85)', fontSize: 16, maxWidth: 700, margin: '0 auto' }}>
-              Dubai recorded AED 419.9B in H1 2026 transactions. For the first time in years, ready homes (AED 146.7B) outsold off-plan (AED 139.8B) by value. Abu Dhabi accelerates with AED 71B in 2025 and Saadiyat Cultural District. Ras Al Khaimah delivers 7-9% yields, the highest in the UAE. This is a structural maturity shift across all three emirates.
+              November 2026 DLD Sales-group records totaled AED 31.60B across 10,423 sales. The Ready category represented 61.1% of sales value and Off-Plan 38.9%; both span all property types, including land and commercial assets, not homes alone. Average sale value is mix-sensitive and is not a home-price index. Abu Dhabi and Ras Al Khaimah remain separate allocation corridors with different risk and return drivers.
             </p>
           </div>
         </ScrollReveal>
@@ -95,7 +100,7 @@ export default function MarketIntelligenceSection() {
               >
                 <div style={{ color: '#57A99F', fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 700, fontFamily: 'Space Grotesk, sans-serif', marginBottom: 6, lineHeight: 1 }}>
                   {stat.prefix && <span style={{ fontSize: '0.6em' }}>{stat.prefix}</span>}
-                  <StatCounter end={stat.value} decimals={stat.value < 100 ? 0 : 0} duration={2.5} />
+                  <StatCounter end={stat.value} decimals={stat.decimals} duration={2.5} />
                   {stat.suffix && <span style={{ fontSize: '0.6em' }}>{stat.suffix}</span>}
                 </div>
                 <div className="font-caption" style={{ color: 'rgba(246, 241, 231, 0.78)', fontSize: 11, marginBottom: 4 }}>{stat.label}</div>
@@ -117,7 +122,7 @@ export default function MarketIntelligenceSection() {
                 return (
                   <div key={i} style={{ textAlign: 'center', flex: 1, maxWidth: 160 }}>
                     <div style={{ color: '#57A99F', fontSize: 24, fontWeight: 700, fontFamily: 'Space Grotesk', marginBottom: 8 }}>
-                      <StatCounter end={item.share} suffix="%" duration={1.5} />
+                      <StatCounter end={item.share} decimals={item.share % 1 === 0 ? 0 : 1} suffix="%" duration={1.5} />
                     </div>
                     <div
                       style={{
@@ -134,7 +139,7 @@ export default function MarketIntelligenceSection() {
               })}
             </div>
             <p className="font-body" style={{ color: 'rgba(246, 241, 231, 0.6)', fontSize: 12, textAlign: 'center', marginTop: 16, fontStyle: 'italic' }}>
-              Source: Dubai Land Department · H1 2026 (off-plan share of sales value: AED 139.8B of 286.4B)
+              Latest period: DubaiHaus analysis of DLD Real Estate Data · 1–30 November 2026 (off-plan: AED 12.295B of AED 31.603B; all property types)
             </p>
           </div>
         </ScrollReveal>
@@ -146,7 +151,7 @@ export default function MarketIntelligenceSection() {
               OFF-PLAN H1 2026 · <span style={{ color: '#57A99F' }}>RESIDENTIAL VS COMMERCIAL</span>
             </h3>
             <p className="font-body" style={{ color: 'rgba(246, 241, 231, 0.55)', fontSize: 13, textAlign: 'center', marginBottom: 32 }}>
-              Total market: AED 419.9B across residential + commercial (112,850 transactions) · Off-plan sales value: AED 139.8B
+              Historical H1 2026 analysis: AED 286.43B across 79,229 sales · Off-plan sales value: AED 139.8B
             </p>
             <div style={{ maxWidth: 900, margin: '0 auto' }}>
               <div style={{ display: 'flex', height: 64, borderRadius: 8, overflow: 'hidden' }}>

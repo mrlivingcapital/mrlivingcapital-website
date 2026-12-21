@@ -23,7 +23,7 @@ export default function Navigation({ onOpenLab }: { onOpenLab: () => void }) {
   }
 
   const navItems = [
-    { label: 'MY STORY', id: 'founder-letter' },
+    { label: 'FOUNDER', id: 'founder-letter' },
     { label: 'MARKET DATA', id: 'market-intelligence' },
     { label: 'CORRIDORS', id: 'corridors' },
     { label: 'DISTRESS DEALS', id: 'distress-deals' },
@@ -32,7 +32,7 @@ export default function Navigation({ onOpenLab }: { onOpenLab: () => void }) {
   ]
 
   const socials = [
-    { label: 'WhatsApp', href: 'https://wa.me/971585899112?app_absent=0' },
+    { label: 'WhatsApp', href: 'https://wa.me/mrlivingcapital?app_absent=0' },
     { label: 'Instagram', href: 'https://instagram.com/mrlivingcapital' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mrlivingcapital/' },
   ]

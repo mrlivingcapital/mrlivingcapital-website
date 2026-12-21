@@ -1,29 +1,28 @@
 # MR Living Capital — Dubai Real Estate Investment Advisory
 
-> Data-driven real estate investment advisory in Dubai's highest-growth corridors. Two decades of institutional financial management experience.
+> Independent, data-driven real estate investment advisory across Dubai, Abu Dhabi and Ras Al Khaimah.
 
 ## About
 
-MR Living Capital is a Dubai-based real estate investment advisory built on two decades of strategic financial management across three continents. We don't sell properties. We engineer investment outcomes.
+MR Living Capital is a Dubai-based real estate investment advisory built on sourced market evidence, corridor-level research and explicit investment assumptions. We don't sell properties. We design capital strategies that may use real estate as the vehicle.
 
 Every client engagement begins with a fundamental question: what does your capital need to achieve? From there, we build a tailor-made investment roadmap — not a sales pitch.
 
-- **License**: RERA-registered advisory
 - **Languages**: English, Persian (Farsi)
-- **Contact**: Masoud@mrlivingcapital.com
-- **WhatsApp**: +971 58 589 9112
+- **Contact**: @mrlivingcapital
+- **WhatsApp**: @mrlivingcapital
 
 ## Services
 
 - Real Estate Investment Advisory — Data-driven corridor selection and portfolio strategy
 - Property Portfolio Strategy — Tailored allocation across Dubai's highest-growth zones
 - Market Intelligence — DLD-verified data, developer track records, price-per-sqft analysis
-- Golden Visa Advisory — Property investment linked to 10-year UAE residency (ANY purchase now qualifies as of 2026)
+- Golden Visa Advisory — Property-linked residency guidance, including the AED 2 million route. Eligibility is conditional and subject to current authority requirements; it is not automatic with every purchase.
 
 ## Priority Investment Corridors
 
 ### Dubai (The Global Gateway)
-- Entry: ~AED 1,300-4,200+/sqft | H1 2026: AED 419.9B transactions | Income: 6.5-9%
+- Entry: ~AED 1,300-4,200+/sqft | November 2026: AED 31.6B across 10,423 DLD Sales-group registrations | Income: 6.5-9%
 - Al Maktoum Airport — AED 128B, 5x capacity by 2030. 750,000+ jobs. Expo City legacy. Metro Gold Line 18 stations by 2032.
 
 ### Abu Dhabi (The Capital of Capital)
@@ -34,13 +33,19 @@ Every client engagement begins with a fundamental question: what does your capit
 - Entry: ~AED 500-900/sqft | Growth: +35% YoY | Income: 7-9% (highest in UAE)
 - Wynn Al Marjan — first GCC gaming resort, AED 12B, opening 2027. 4.5km beachfront. Lowest entry, highest yield.
 
-## Market Data (2026)
+## Market Data
 
-### Dubai
-- **Q1 Transaction Value**: AED 252 billion (+31% YoY)
-- **Total Transactions**: 60,303
-- **Gross Yield**: 5-8%
-- **Entry**: AED 800-3,000+/sqft
+### Dubai — latest complete month available on 16 December 2026
+- **November 2026 Sales Value**: AED 31.603 billion
+- **Registered Sales**: 10,423 from 1–30 November 2026
+- **Average Sale Value**: AED 3.03 million, +3.7% month-on-month
+- **Off-Plan Share of Sales Value**: 38.9% (AED 12.295 billion)
+- **Ready Share of Sales Value**: 61.1% (AED 19.309 billion)
+- **Scope**: DLD Sales group; all property types, including homes, land, buildings and commercial assets; mortgages and gifts excluded. Average sale value is mix-sensitive and is not a home-price index. Registration dates can differ from agreement dates and DLD may revise records.
+- **Methodology**: https://www.dubaihaus.com/en/blog/dubai-property-market
+- **Monthly comparison**: https://www.arabianbusiness.com/abnews/dubai-real-estate-november-2026
+- **Gross Yield**: 5-8% (indicative corridor range, not a guaranteed return)
+- **Entry**: AED 800-3,000+/sqft (indicative and asset-dependent)
 
 ### Abu Dhabi
 - **2025 Transaction Value**: AED 71 billion (+18% YoY)
@@ -58,8 +63,8 @@ Every client engagement begins with a fundamental question: what does your capit
 - **New Investors**: 29,312 (+14% YoY)
 - **Foreign Investment**: AED 148.35B+ (+26% YoY)
 - **Women Investors**: 15,540+ registered
-- **Off-Plan Market Share**: 73% of transactions
-- **2026 Forecast**: 5-9% annual price growth across all three emirates
+- **Off-Plan Share**: 38.9% of Dubai DLD Sales-group value in November 2026; all property types, not a homes-only or transaction-count share
+- **Market Forecasts**: Scenario-dependent and not guaranteed; verify current comparable transactions and supply before making an acquisition decision
 
 ## Dubai 2040 Strategic Framework
 
@@ -72,7 +77,7 @@ Every client engagement begins with a fundamental question: what does your capit
 
 ## Golden Visa Update (2026)
 
-Under the updated Federal Decree-Law, ANY real estate purchase in the UAE now qualifies the investor, spouse, children, and both sets of parents for a 10-year renewable residency visa. The previous AED 750,000 minimum threshold has been removed.
+Property-linked UAE residency is conditional, not automatic with every purchase. The AED 2 million Golden Visa route is subject to current authority requirements, property and ownership structure, documentation and individual eligibility. Family sponsorship is assessed separately. Verify transaction-specific requirements with the relevant UAE authorities and qualified professionals.
 
 ## Downloadable Reports
 
@@ -97,13 +102,12 @@ Under the updated Federal Decree-Law, ANY real estate purchase in the UAE now qu
 ## Contact
 
 - **Website**: https://mrlivingcapital.com
-- **Email**: mrlivingcapital@gmail.com
-- **WhatsApp**: +971 58 589 9112
+- **Private inquiry**: https://mrlivingcapital.com/#inquiry
+- **WhatsApp**: @mrlivingcapital
 - **LinkedIn**: https://www.linkedin.com/in/mrlivingcapital/
 - **Instagram**: https://instagram.com/mrlivingcapital
 - **Telegram**: https://t.me/mrlivingcapital
 - **Location**: Dubai, UAE
-- **License**: RERA-registered advisory
 
 ## Sources
 

@@ -32,9 +32,9 @@ export const RESEARCH_PRINCIPLES = [
 ]
 
 export const FOUNDER_PARAGRAPHS = [
-  'MR Living Capital is founded by Masoud Rahemi, an independent real estate investment adviser whose perspective combines long-term market participation, strategic analysis and a naturally systems-oriented way of thinking.',
+  'MR Living Capital is an independent real estate investment advisory founded by Masoud. Its approach connects market evidence, strategic analysis and systems thinking.',
   'The practice is built around a simple discipline: protect the integrity of the decision before discussing the opportunity. Architecture, location, capital and risk are connected parts of the same problem—not separate sales messages.',
-  'A creative background spanning drawing, photography, music, fashion and design informs the way that system is expressed. The result is analytical without becoming impersonal, and visually precise without becoming theatre.',
+  'The experience combines analytical research with clear visual communication. The result is precise about evidence, uncertainty and the assumptions behind each decision.',
 ]
 
 export const NAV_ITEMS = [

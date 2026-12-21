@@ -39,7 +39,7 @@ test('Decision Lab produces an editable inquiry summary and consolidated mocked 
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' })
   })
   await page.getByRole('button', { name: 'SUBMIT PRIVATE INQUIRY' }).click()
-  await expect(page.getByText('Your inquiry has been sent for personal review.')).toBeVisible()
+  await expect(page.getByText('Your inquiry has been sent for review by MR Living Capital.')).toBeVisible()
   expect(payload?.source).toBe('Cinematic Walkthrough Inquiry')
   expect(payload?.scenario_context).toContain('Base case')
   expect(payload?._gotcha).toBe('')

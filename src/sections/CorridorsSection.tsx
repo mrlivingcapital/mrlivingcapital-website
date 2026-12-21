@@ -7,7 +7,7 @@ const emirates = [
     name: 'THE GLOBAL GATEWAY',
     growth: '+31% YoY (Q1 2026)',
     yield: '5-8%',
-    description: 'AED 419.9 billion in H1 2026 transactions across 112,850 deals. The UAE\'s most liquid property market with the deepest developer ecosystem and the strongest infrastructure pipeline. From Dubai South\'s Al Maktoum Airport (AED 128B) to the Metro Gold Line (18 stations, 2032), capital appreciation is infrastructure-led.',
+    description: 'November 2026 DLD Sales-group records total AED 31.6 billion across 10,423 sales, covering all property types and excluding mortgages and gifts. The UAE\'s deepest property market also has an extensive developer ecosystem and infrastructure pipeline. From Dubai South\'s Al Maktoum Airport (AED 128B) to the Metro Gold Line (18 stations, 2032), infrastructure remains central to the corridor thesis.',
     bullets: [
       'Al Maktoum Airport: 5x capacity by 2030,750,000+ jobs created',
       'Metro Gold Line: 18 stations, completion 2032, AED 15B+ investment',
@@ -17,7 +17,7 @@ const emirates = [
       'Freehold: 100% foreign ownership in designated zones, full title deed at DLD',
     ],
     accentColor: '#57A99F',
-    stats: { transactions: '112,850', value: 'AED 419.9B', priceSqft: 'AED 1,300-4,200+', population: '3.8M → 5.8M (2040)' },
+    stats: { transactions: '10,423 · Nov 2026', value: 'AED 31.6B · sales', priceSqft: 'AED 1,300-4,200+', population: '3.8M → 5.8M (2040)' },
   },
   {
     tag: 'ABU DHABI',

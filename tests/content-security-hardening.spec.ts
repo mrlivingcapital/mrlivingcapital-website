@@ -1,17 +1,43 @@
 import { test, expect } from '@playwright/test'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const UNAPPROVED_PERSONAL_DETAILS = /Masoud\s+Rahemi|مسعود\s+رحیمی|رحیمی|Thirty[- ]five years|35 years in Dubai|two decades|three countries|three continents|own-money (?:investing|investor)|own money in the market|my own (?:money|capital|residence)|age fourteen|started working at fourteen|forty days old|surgeon|RERA-registered advisory|creative background spanning|private portfolio stewardship|manage my own family portfolio|my clients|I partnered|I did not join|I joined to|personal advisory practice|handled personally|reviews each inquiry personally|no assistants, no call centers|I always tell my clients|I verify this for every client|I['’]ve worked with|I work with|I answer personally|I review every submission personally|Every investor I work with|I grew up|I speak Farsi|I['’]ve walked|I['’]ve met with|\bpersonally\b|شخصاً/i
 
 test('AI-facing and brand content uses current conservative wording', () => {
   const llms = read('public/llms.txt')
-  expect(llms).toContain('35 years')
-  expect(llms).toContain('Masoud@mrlivingcapital.com')
-  expect(llms).not.toMatch(/ANY purchase|mrlivingcapital@gmail\.com|RERA-registered advisory|Two decades|two decades/)
-  expect(read('index.html')).toContain('Thirty-five years')
-  expect(read('index.html')).not.toMatch(/Two decades|two decades/)
+  expect(llms).toContain('independent real estate investment advisory')
+  expect(llms).toContain('https://mrlivingcapital.com/#inquiry')
+  expect(llms).not.toMatch(/Masoud@mrlivingcapital\.com|971585899112|\+971 58 589 9112/i)
+  expect(llms).not.toMatch(/ANY purchase|mrlivingcapital@gmail\.com|RERA-registered advisory|Two decades|two decades|35 years|own-money/)
+  expect(read('index.html')).toContain('Independent UAE real estate investment intelligence')
+  expect(read('index.html')).not.toMatch(/Two decades|two decades|Thirty-five years|own-money|age fourteen/)
   expect(read('public/blog/index.html')).not.toContain('Any Property Purchase Now Qualifies')
   expect(read('public/warroom/index.html')).not.toMatch(/mortgaged properties no longer qualify|50% payment completion|15-20 working days/)
+})
+
+test('website source and public content contain no unapproved personal details', () => {
+  const files = ['index.html', 'llms.txt', 'README.md']
+  const extensions = new Set(['.tsx', '.ts', '.js', '.jsx', '.html', '.txt', '.json', '.xml'])
+  const walk = (directory: string) => {
+    for (const entry of readdirSync(new URL(`../${directory}/`, import.meta.url))) {
+      const path = `${directory}/${entry}`
+      if (path.includes('superpowers')) continue
+      const stat = statSync(new URL(`../${path}`, import.meta.url))
+      if (stat.isDirectory()) walk(path)
+      else if (extensions.has(path.slice(path.lastIndexOf('.')))) files.push(path)
+    }
+  }
+  ;['src', 'public', 'docs'].forEach(walk)
+  for (const file of files) {
+    expect(file, 'Unapproved surname found in a public file path').not.toMatch(/rahemi|رحیمی/i)
+    const content = read(file)
+    expect(content, `Removed personal contact identifier found in ${file}`).not.toMatch(/Masoud@mrlivingcapital\.com|mrlivingcapital@gmail\.com|971585899112|\+971 58 589 9112/i)
+    expect(content, `Unapproved personal or biographical detail found in ${file}`).not.toMatch(UNAPPROVED_PERSONAL_DETAILS)
+    for (const url of content.match(/https:\/\/wa\.me\/[A-Za-z0-9]+/g) ?? []) {
+      expect(url, `Unexpected WhatsApp destination in ${file}`).toBe('https://wa.me/mrlivingcapital')
+    }
+  }
 })
 
 test('POA wording distinguishes representation from payment receipt', () => {
@@ -27,7 +53,8 @@ test('security contact file exists with branded contact and expiry', () => {
   const path = 'public/.well-known/security.txt'
   expect(existsSync(new URL(`../${path}`, import.meta.url))).toBe(true)
   const security = read(path)
-  expect(security).toContain('Contact: mailto:Masoud@mrlivingcapital.com')
+  expect(security).toContain('Contact: https://mrlivingcapital.com/#inquiry')
+  expect(security).not.toMatch(/Masoud@mrlivingcapital\.com|971585899112/i)
   expect(security).toContain('Expires: 2027-11-19T00:00:00+04:00')
   expect(security).toContain('Canonical: https://mrlivingcapital.com/.well-known/security.txt')
 })

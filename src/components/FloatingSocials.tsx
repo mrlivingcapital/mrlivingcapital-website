@@ -14,7 +14,7 @@ export default function FloatingSocials() {
 
   const socials = [
     {
-      href: 'https://wa.me/971585899112?app_absent=0',
+      href: 'https://wa.me/mrlivingcapital?app_absent=0',
       label: 'WhatsApp',
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

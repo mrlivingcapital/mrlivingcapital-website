@@ -1,6 +1,6 @@
 export default function FooterSection() {
   const socials = [
-    { label: 'WhatsApp', href: 'https://wa.me/971585899112?app_absent=0' },
+    { label: 'WhatsApp', href: 'https://wa.me/mrlivingcapital?app_absent=0' },
     { label: 'Instagram', href: 'https://instagram.com/mrlivingcapital' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mrlivingcapital/' },
   ]
@@ -63,13 +63,13 @@ export default function FooterSection() {
           <div>
             <div className="font-caption" style={{ color: '#57A99F', marginBottom: 16, fontSize: 11 }}>CONNECT</div>
             <a
-              href="mailto:Masoud@mrlivingcapital.com"
+              href="#inquiry"
               className="font-body block"
               style={{ color: '#57A99F', fontSize: 14, textDecoration: 'none', marginBottom: 8, transition: 'color 0.3s ease' }}
               onMouseEnter={(e) => (e.currentTarget.style.color = '#57A99F')}
               onMouseLeave={(e) => (e.currentTarget.style.color = '#57A99F')}
             >
-              Masoud@mrlivingcapital.com
+              Private inquiry form
             </a>
             <div className="font-body" style={{ color: 'rgba(246, 241, 231, 0.62)', fontSize: 14, marginBottom: 12 }}>
               Dubai, UAE
