@@ -61,7 +61,6 @@ The architectural scenes use seeded procedural geometry, merged and instanced me
 - `/london/`
 - `/toronto/`
 - `/off-plan/`
-- `/warroom/`
 
 ## Market ledger
 

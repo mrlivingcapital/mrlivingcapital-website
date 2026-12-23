@@ -13,7 +13,6 @@ test('AI-facing and brand content uses current conservative wording', () => {
   expect(read('index.html')).toContain('Independent UAE real estate investment intelligence')
   expect(read('index.html')).not.toMatch(/Two decades|two decades|Thirty-five years|own-money|age fourteen/)
   expect(read('public/blog/index.html')).not.toContain('Any Property Purchase Now Qualifies')
-  expect(read('public/warroom/index.html')).not.toMatch(/mortgaged properties no longer qualify|50% payment completion|15-20 working days/)
 })
 
 test('website source and public content contain no unapproved personal details', () => {
@@ -82,4 +81,27 @@ test('homepage loads external analytics without unsafe-inline scripts or CSP err
   const jsonTypes = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent || '{}')['@type']))
   expect(jsonTypes).toEqual(['FAQPage', 'Organization', 'ProfessionalService'])
   expect(errors).toEqual([])
+})
+
+
+test('private War Room content and route references are absent', () => {
+  for (const path of ['public/warroom', 'docs/warroom']) {
+    expect(existsSync(new URL(`../${path}`, import.meta.url)), path).toBe(false)
+  }
+  expect(read('README.md')).not.toContain('/warroom/')
+  for (const path of ['public/robots.txt', 'docs/robots.txt']) {
+    expect(read(path)).not.toMatch(/warroom/i)
+  }
+})
+
+
+test('robots allow discovery and block selected training crawlers', () => {
+  const discovery = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User']
+  const restricted = ['GPTBot', 'Google-Extended', 'anthropic-ai', 'Claude-Web', 'ClaudeBot', 'CCBot', 'AhrefsBot', 'SemrushBot']
+  for (const path of ['public/robots.txt', 'docs/robots.txt']) {
+    const robots = read(path)
+    for (const agent of discovery) expect(robots).toMatch(new RegExp(`User-agent: ${agent}\\nAllow: /`))
+    for (const agent of restricted) expect(robots).toMatch(new RegExp(`User-agent: ${agent}\\nDisallow: /`))
+    expect(robots).toContain('Sitemap: https://mrlivingcapital.com/sitemap.xml')
+  }
 })
