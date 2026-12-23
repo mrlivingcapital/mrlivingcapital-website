@@ -52,4 +52,4 @@ Research is general market intelligence, not personalised financial, legal, tax 
 
 Crawler preferences are published at https://mrlivingcapital.com/robots.txt. User-invoked access remains available under those rules; selected training crawlers are restricted.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-23
