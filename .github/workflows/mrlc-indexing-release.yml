@@ -30,12 +30,14 @@ jobs:
           EXPECTED_ORIGINAL_PARENT="abdba28a39a9bd9250c424f486e4add2cb9c9c89"
           EXPECTED_PACKAGE_PARENT="5f1b4c25abbdc5a8ed55766228cc13733e5c6190"
           EXPECTED_INITIAL_WORKFLOW="6ac64eb298ab71d069177c4eb547106f0282a7ec"
-          EXPECTED_PREVIOUS_GUARD="a3cde7071349bd5341ef96ff2bb96e8680f3752f"
+          EXPECTED_EMPTY_LIST_FIX="a3cde7071349bd5341ef96ff2bb96e8680f3752f"
+          EXPECTED_PREVIOUS_GUARD="a0ae44c893c2e9c7218c3ecaaec93880d8e2f780"
           PACKAGE_SHA256="7bba8d807f49c921c4b3b83a1b728d88d80eb8d35870097a18d70eff74255e54"
           test "$(git rev-parse HEAD^)" = "$EXPECTED_PREVIOUS_GUARD"
-          test "$(git rev-parse HEAD^^)" = "$EXPECTED_INITIAL_WORKFLOW"
-          test "$(git rev-parse HEAD^^^)" = "$EXPECTED_PACKAGE_PARENT"
-          test "$(git rev-parse HEAD^^^^)" = "$EXPECTED_ORIGINAL_PARENT"
+          test "$(git rev-parse HEAD^^)" = "$EXPECTED_EMPTY_LIST_FIX"
+          test "$(git rev-parse HEAD^^^)" = "$EXPECTED_INITIAL_WORKFLOW"
+          test "$(git rev-parse HEAD^^^^)" = "$EXPECTED_PACKAGE_PARENT"
+          test "$(git rev-parse HEAD^^^^^)" = "$EXPECTED_ORIGINAL_PARENT"
           test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)"
           test -z "$(git status --short)"
           base64 -d .release/package.b64 > .release/package.tar.gz
@@ -77,11 +79,12 @@ jobs:
 
           deletions = [path for path in pathlib.Path('.release/deletions.txt').read_text().splitlines() if path]
           assert len(deletions) == 0 and all(safe_path(path) for path in deletions)
-          pathlib.Path('.release/deletions.txt').write_text('\n'.join(deletions) + '\n')
+          pathlib.Path('.release/deletions.txt').write_text(''.join(path + '\n' for path in deletions))
           PY
           while IFS= read -r path; do
-            test -n "$path"
-            rm -rf -- "$path"
+            if [ -n "$path" ]; then
+              rm -rf -- "$path"
+            fi
           done < .release/deletions.txt
           rm -rf .release
           rm -f .github/workflows/mrlc-indexing-release.yml
