@@ -71,7 +71,7 @@ jobs:
               }
               package.extractall('.', filter='data')
 
-          deletions = pathlib.Path('.release/deletions.txt').read_text().splitlines()
+          deletions = [path for path in pathlib.Path('.release/deletions.txt').read_text().splitlines() if path]
           assert len(deletions) == 0 and all(safe_path(path) for path in deletions)
           pathlib.Path('.release/deletions.txt').write_text('\n'.join(deletions) + '\n')
           PY
