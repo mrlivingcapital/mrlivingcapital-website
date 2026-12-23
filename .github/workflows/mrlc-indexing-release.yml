@@ -29,9 +29,13 @@ jobs:
           set -euo pipefail
           EXPECTED_ORIGINAL_PARENT="abdba28a39a9bd9250c424f486e4add2cb9c9c89"
           EXPECTED_PACKAGE_PARENT="5f1b4c25abbdc5a8ed55766228cc13733e5c6190"
+          EXPECTED_INITIAL_WORKFLOW="6ac64eb298ab71d069177c4eb547106f0282a7ec"
+          EXPECTED_PREVIOUS_GUARD="a3cde7071349bd5341ef96ff2bb96e8680f3752f"
           PACKAGE_SHA256="7bba8d807f49c921c4b3b83a1b728d88d80eb8d35870097a18d70eff74255e54"
-          test "$(git rev-parse HEAD^)" = "$EXPECTED_PACKAGE_PARENT"
-          test "$(git rev-parse HEAD^^)" = "$EXPECTED_ORIGINAL_PARENT"
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_PREVIOUS_GUARD"
+          test "$(git rev-parse HEAD^^)" = "$EXPECTED_INITIAL_WORKFLOW"
+          test "$(git rev-parse HEAD^^^)" = "$EXPECTED_PACKAGE_PARENT"
+          test "$(git rev-parse HEAD^^^^)" = "$EXPECTED_ORIGINAL_PARENT"
           test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)"
           test -z "$(git status --short)"
           base64 -d .release/package.b64 > .release/package.tar.gz
